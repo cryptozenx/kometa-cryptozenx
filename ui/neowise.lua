@@ -58,7 +58,6 @@ setmetatable(neowise.gs, {
 
 local UserInputService = game:GetService("UserInputService")
 local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
-local isTablet = UserInputService.TouchEnabled and UserInputService.MouseEnabled
 
 local fieldsIcons = game:GetService("ReplicatedStorage"):WaitForChild("SmallFieldIcons")
 local mouse = neowise.gs["Players"].LocalPlayer:GetMouse()
@@ -76,7 +75,6 @@ end
 function neowise.new(gprojectName, gprojectVersion, scale)
 	local neowiseObject = {}
 	local self2 = neowiseObject
-	local self = neowise
 
 	repeat
 		task.wait()
@@ -245,8 +243,8 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 		BackgroundTransparency = 0,
 		BackgroundColor3 = neowise.theme.background,
 		BorderSizePixel = 0,
-		Position = UDim2.new(0.5, 0, 0.5, 0),
-		Size = UDim2.new(0, 800 * SCALE, 0, 350 * SCALE),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(800 * SCALE, 350 * SCALE),
 		Visible = false,
 		ZIndex = 2,
 		ImageTransparency = 1,
@@ -278,7 +276,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundTransparency = 0.5,
 			BackgroundColor3 = neowise.theme.background,
-			Size = UDim2.new(0, 35 * SCALE, 0, 35 * SCALE),
+			Size = UDim2.fromOffset(35 * SCALE, 35 * SCALE),
 			Position = UDim2.new(1, -128, 0, 128),
 			Text = "",
 			ZIndex = 2,
@@ -324,8 +322,8 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 		local tip = neowise:Create("Frame", {
 			Name = "Tip",
 			BackgroundColor3 = neowise.theme.accent,
-			Size = UDim2.new(0, 168 * SCALE, 0, 42 * SCALE),
-			Position = UDim2.new(0, 16 * SCALE, 0, 16 * SCALE),
+			Size = UDim2.fromOffset(168 * SCALE, 42 * SCALE),
+			Position = UDim2.fromOffset(16 * SCALE, 16 * SCALE),
 			ZIndex = 2,
 		})
 
@@ -390,7 +388,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 		AnchorPoint = Vector2.new(0, 1),
 		BackgroundTransparency = 1,
 		Size = UDim2.new(0, 200 * SCALE, 1, -58 * SCALE),
-		Position = UDim2.new(0, 0, 1, 0),
+		Position = UDim2.fromScale(0, 1),
 		ZIndex = 2,
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(0, 0, 0, 0),
@@ -419,7 +417,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 		ClipsDescendants = true,
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, -200 * SCALE, 1, 0),
-		Position = UDim2.new(1, 0, 0, 0),
+		Position = UDim2.fromScale(1, 0),
 		ZIndex = 2,
 	})
 	self2.categories.ClipsDescendants = true
@@ -463,7 +461,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 			Name = "Container",
 			BackgroundTransparency = 1,
 			Position = UDim2.fromOffset(0, 25 * SCALE),
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			ZIndex = 2,
 			Parent = category.button,
 		})
@@ -502,7 +500,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 			Name = "Arrow",
 			AnchorPoint = Vector2.new(1, 0.5),
 			BackgroundTransparency = 1,
-			Position = UDim2.new(1, 0, 0.5, 0),
+			Position = UDim2.fromScale(1, 0.5),
 			Size = UDim2.fromOffset(10 * SCALE, 5 * SCALE),
 			Image = neowise.icons.arrow,
 			ZIndex = 2,
@@ -597,7 +595,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 			tab.container = neowise:Create("ScrollingFrame", {
 				Name = name,
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 1, 0),
+				Size = UDim2.fromScale(1, 1),
 				AutomaticCanvasSize = Enum.AutomaticSize.Y,
 				CanvasSize = UDim2.fromScale(0, 0),
 				ScrollBarImageTransparency = isMobile and 0 or 1,
@@ -826,8 +824,8 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 				sector.container = neowise:Create("Frame", {
 					Name = "Container",
 					BackgroundTransparency = 1,
-					Position = UDim2.new(0, 0, 0, 30 * SCALE),
-					Size = UDim2.new(1, 0, 0, 0),
+					Position = UDim2.fromOffset(0, 30 * SCALE),
+					Size = UDim2.fromScale(1, 0),
 					ZIndex = 2,
 					Parent = sector.frame,
 				})
@@ -999,7 +997,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								AnchorPoint = Vector2.new(1, 0.5),
 								BackgroundColor3 = neowise.theme.button_background,
 								Position = UDim2.fromScale(1, 0.5),
-								Size = UDim2.new(0, 100 * SCALE, 0, 25 * SCALE),
+								Size = UDim2.fromOffset(100 * SCALE, 25 * SCALE),
 								FontFace = neowise.fonts.Inter_Regular,
 								Text = "",
 								PlaceholderText = placeholdertext or "...",
@@ -1254,7 +1252,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								AutoButtonColor = false,
 								BackgroundColor3 = neowise.theme.button_background,
 								Position = UDim2.fromScale(1, 0.5),
-								Size = UDim2.new(0, dropdownXSize, 0, 25 * SCALE),
+								Size = UDim2.fromOffset(dropdownXSize, 25 * SCALE),
 								Text = "",
 								ZIndex = 2,
 								Parent = dropdownButtonContainer,
@@ -1300,7 +1298,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 							cheat.listContainer = neowise:Create("Frame", {
 								Name = "ListContainer",
 								BackgroundTransparency = 1,
-								Size = UDim2.new(1, 0, 0, 0),
+								Size = UDim2.fromScale(1, 0),
 								ZIndex = 2,
 								LayoutOrder = 2,
 								Parent = cheat.frame,
@@ -1313,7 +1311,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								BackgroundTransparency = 1,
 								BorderSizePixel = 0,
 								Position = UDim2.fromScale(1, 0),
-								Size = UDim2.new(0, dropdownXSize, 0, 0),
+								Size = UDim2.fromOffset(dropdownXSize, 0),
 								CanvasSize = UDim2.fromScale(0, 0),
 								ZIndex = 3,
 								AutomaticCanvasSize = Enum.AutomaticSize.Y,
@@ -1486,11 +1484,11 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 									:Create(
 										cheat.list,
 										TweenInfo.new(0),
-										{ Size = UDim2.new(0, dropdownXSize, 0, 0), BackgroundTransparency = 1 }
+										{ Size = UDim2.fromOffset(dropdownXSize, 0), BackgroundTransparency = 1 }
 									)
 									:Play()
 								neowise.gs["TweenService"]
-									:Create(cheat.listContainer, TweenInfo.new(0), { Size = UDim2.new(1, 0, 0, 0) })
+									:Create(cheat.listContainer, TweenInfo.new(0), { Size = UDim2.fromScale(1, 0) })
 									:Play()
 							end
 
@@ -1508,7 +1506,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 									neowise.gs["TweenService"]
 										:Create(cheat.list, TweenInfo.new(0.35), {
-											Size = UDim2.new(0, dropdownXSize, 0, finalHeight),
+											Size = UDim2.fromOffset(dropdownXSize, finalHeight),
 										})
 										:Play()
 								end
@@ -1554,7 +1552,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 									neowise.gs["TweenService"]
 										:Create(cheat.list, TweenInfo.new(0.35), {
-											Size = UDim2.new(0, dropdownXSize, 0, finalHeight),
+											Size = UDim2.fromOffset(dropdownXSize, finalHeight),
 											BackgroundTransparency = 0,
 										})
 										:Play()
@@ -1575,13 +1573,13 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 									neowise.gs["TweenService"]
 										:Create(cheat.listContainer, TweenInfo.new(0.35), {
-											Size = UDim2.new(1, 0, 0, 0),
+											Size = UDim2.fromScale(1, 0),
 										})
 										:Play()
 
 									neowise.gs["TweenService"]
 										:Create(cheat.list, TweenInfo.new(0.35), {
-											Size = UDim2.new(0, dropdownXSize, 0, 0),
+											Size = UDim2.fromOffset(dropdownXSize, 0),
 											BackgroundTransparency = 1,
 										})
 										:Play()
@@ -1701,7 +1699,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								AutoButtonColor = false,
 								BackgroundColor3 = neowise.theme.button_background,
 								Position = UDim2.fromScale(1, 0.5),
-								Size = UDim2.new(0, dropdownXSize, 0, 25 * SCALE),
+								Size = UDim2.fromOffset(dropdownXSize, 25 * SCALE),
 								Text = "",
 								ZIndex = 2,
 								Parent = dropdownButtonContainer,
@@ -1747,7 +1745,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 							cheat.listContainer = neowise:Create("Frame", {
 								Name = "ListContainer",
 								BackgroundTransparency = 1,
-								Size = UDim2.new(1, 0, 0, 0),
+								Size = UDim2.fromScale(1, 0),
 								ZIndex = 2,
 								LayoutOrder = 2,
 								Parent = cheat.frame,
@@ -1760,7 +1758,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								BackgroundTransparency = 1,
 								BorderSizePixel = 0,
 								Position = UDim2.fromScale(1, 0),
-								Size = UDim2.new(0, dropdownXSize, 0, 0),
+								Size = UDim2.fromOffset(dropdownXSize, 0),
 								CanvasSize = UDim2.fromScale(0, 0),
 								ZIndex = 3,
 								AutomaticCanvasSize = Enum.AutomaticSize.Y,
@@ -1899,11 +1897,11 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 									:Create(
 										cheat.list,
 										TweenInfo.new(0),
-										{ Size = UDim2.new(0, dropdownXSize, 0, 0), BackgroundTransparency = 1 }
+										{ Size = UDim2.fromOffset(dropdownXSize, 0), BackgroundTransparency = 1 }
 									)
 									:Play()
 								neowise.gs["TweenService"]
-									:Create(cheat.listContainer, TweenInfo.new(0), { Size = UDim2.new(1, 0, 0, 0) })
+									:Create(cheat.listContainer, TweenInfo.new(0), { Size = UDim2.fromScale(1, 0) })
 									:Play()
 							end
 
@@ -1921,7 +1919,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 									neowise.gs["TweenService"]
 										:Create(cheat.list, TweenInfo.new(0.35), {
-											Size = UDim2.new(0, dropdownXSize, 0, finalHeight),
+											Size = UDim2.fromOffset(dropdownXSize, finalHeight),
 										})
 										:Play()
 								end
@@ -1967,7 +1965,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 									neowise.gs["TweenService"]
 										:Create(cheat.list, TweenInfo.new(0.35), {
-											Size = UDim2.new(0, dropdownXSize, 0, finalHeight),
+											Size = UDim2.fromOffset(dropdownXSize, finalHeight),
 											BackgroundTransparency = 0,
 										})
 										:Play()
@@ -1988,13 +1986,13 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 									neowise.gs["TweenService"]
 										:Create(cheat.listContainer, TweenInfo.new(0.35), {
-											Size = UDim2.new(1, 0, 0, 0),
+											Size = UDim2.fromScale(1, 0),
 										})
 										:Play()
 
 									neowise.gs["TweenService"]
 										:Create(cheat.list, TweenInfo.new(0.35), {
-											Size = UDim2.new(0, dropdownXSize, 0, 0),
+											Size = UDim2.fromOffset(dropdownXSize, 0),
 											BackgroundTransparency = 1,
 										})
 										:Play()
@@ -2068,7 +2066,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								cheat.value = value
 								updateSelectedText()
 
-								for i, v in ipairs(cheat.buttons) do
+								for _, v in ipairs(cheat.buttons) do
 									if table.find(cheat.value, v.Text) then
 										neowise.gs["TweenService"]
 											:Create(v, TweenInfo.new(0.2), { TextColor3 = neowise.theme.text_dim })
@@ -2202,7 +2200,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 								neowise.gs["TweenService"]
 									:Create(cheat.sliderbar, TweenInfo.new(0.1), {
-										Size = UDim2.new(percent, 0, 1, 0),
+										Size = UDim2.fromScale(percent, 1),
 									})
 									:Play()
 							end
@@ -2348,7 +2346,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								AnchorPoint = Vector2.new(1, 0.5),
 								BackgroundColor3 = neowise.theme.button_background,
 								Position = UDim2.fromScale(1, 0.5),
-								Size = UDim2.new(0, 100 * SCALE, 0, 25 * SCALE),
+								Size = UDim2.fromOffset(100 * SCALE, 25 * SCALE),
 								FontFace = neowise.fonts.Inter_Regular,
 								Text = button_text or "Button",
 								TextColor3 = neowise.theme.text_title,
@@ -2378,6 +2376,101 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 
 							function cheat:Fire()
 								handleButtonClick()
+							end
+						elseif string.lower(kind) == "monstercard" then
+							local imageHeight = (data.imageHeight or 72) * SCALE
+							local nameHeight = 16 * SCALE
+							local timerHeight = 16 * SCALE
+							local cardPadding = 6 * SCALE
+							local cardSpacing = 4 * SCALE
+
+							cheat.title:Destroy()
+							cheat.frame.Size = UDim2.new(
+								1,
+								0,
+								0,
+								imageHeight + nameHeight + timerHeight + cardSpacing * 2 + cardPadding * 2
+							)
+
+							cheat.card = neowise:Create("Frame", {
+								Name = "Card",
+								BackgroundColor3 = neowise.theme.button_background,
+								Size = UDim2.fromScale(1, 1),
+								ZIndex = 2,
+								Parent = cheat.frame,
+							})
+
+							neowise:Create("UICorner", {
+								CornerRadius = UDim.new(0, 10 * SCALE),
+								Parent = cheat.card,
+							})
+
+							neowise:Create("UIPadding", {
+								PaddingLeft = UDim.new(0, cardPadding),
+								PaddingRight = UDim.new(0, cardPadding),
+								PaddingTop = UDim.new(0, cardPadding),
+								PaddingBottom = UDim.new(0, cardPadding),
+								Parent = cheat.card,
+							})
+
+							neowise:Create("UIListLayout", {
+								Padding = UDim.new(0, cardSpacing),
+								HorizontalAlignment = Enum.HorizontalAlignment.Center,
+								SortOrder = Enum.SortOrder.LayoutOrder,
+								Parent = cheat.card,
+							})
+
+							cheat.image = neowise:Create("ImageLabel", {
+								Name = "Image",
+								BackgroundTransparency = 1,
+								Size = UDim2.new(1, 0, 0, imageHeight),
+								Image = data.image or neowise.icons.monsters,
+								ScaleType = Enum.ScaleType.Fit,
+								LayoutOrder = 1,
+								ZIndex = 2,
+								Parent = cheat.card,
+							})
+
+							cheat.nameLabel = neowise:Create("TextLabel", {
+								Name = "MonsterName",
+								BackgroundTransparency = 1,
+								Size = UDim2.new(1, 0, 0, nameHeight),
+								FontFace = neowise.fonts.Inter_SemiBold,
+								Text = name,
+								TextColor3 = neowise.theme.text_title,
+								TextSize = 12 * SCALE,
+								TextXAlignment = Enum.TextXAlignment.Center,
+								TextTruncate = Enum.TextTruncate.AtEnd,
+								LayoutOrder = 2,
+								ZIndex = 2,
+								Parent = cheat.card,
+							})
+
+							cheat.timerLabel = neowise:Create("TextLabel", {
+								Name = "Timer",
+								BackgroundTransparency = 1,
+								Size = UDim2.new(1, 0, 0, timerHeight),
+								FontFace = neowise.fonts.Inter_Medium,
+								Text = data.timer or "--:--",
+								TextColor3 = neowise.theme.text_dim,
+								TextSize = 12 * SCALE,
+								TextXAlignment = Enum.TextXAlignment.Center,
+								LayoutOrder = 3,
+								ZIndex = 2,
+								Parent = cheat.card,
+							})
+
+							cheat.value = data.timer or "--:--"
+
+							function cheat:SetValue(value)
+								cheat.value = tostring(value)
+								cheat.timerLabel.Text = cheat.value
+							end
+
+							function cheat:SetImage(assetId)
+								if assetId then
+									cheat.image.Image = assetId
+								end
 							end
 						end
 					end
