@@ -76,14 +76,17 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 	local neowiseObject = {}
 	local self2 = neowiseObject
 
-	repeat
-		task.wait()
-	until neowise.gs["CoreGui"]
+	if not neowise.gs["RunService"]:IsStudio() then
+		repeat
+			task.wait()
+		until neowise.gs["CoreGui"]
+	end
 
-	local guiPath = neowise.gs["CoreGui"]
+	local isStudio = neowise.gs["RunService"]:IsStudio()
+	local guiPath = isStudio and neowise.gs["Players"].LocalPlayer:WaitForChild("PlayerGui") or neowise.gs["CoreGui"]
 	local SCALE = scale or 2.0
 
-	if not neowise.gs["RunService"]:IsStudio() and guiPath:FindFirstChild("neowiseUI") then
+	if guiPath:FindFirstChild("neowiseUI") then
 		guiPath:FindFirstChild("neowiseUI"):Destroy()
 	end
 
@@ -2378,24 +2381,26 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								handleButtonClick()
 							end
 						elseif string.lower(kind) == "monstercard" then
-							local imageHeight = (data.imageHeight or 72) * SCALE
-							local nameHeight = 16 * SCALE
-							local timerHeight = 16 * SCALE
-							local cardPadding = 6 * SCALE
-							local cardSpacing = 4 * SCALE
+							local thumbSize = (data.imageHeight or 96) * SCALE
+							local cardPaddingX = 8 * SCALE
+							local cardPaddingY = 10 * SCALE
+							local thumbGap = 8 * SCALE
+							local nameHeight = 14 * SCALE
+							local timerHeight = 12 * SCALE
+							local textGap = 4 * SCALE
+							local rowHeight = data.rowHeight and (data.rowHeight * SCALE)
+								or (thumbSize + thumbGap + nameHeight + textGap + timerHeight + cardPaddingY * 2)
+
+							local ALIVE_COLOR = Color3.fromRGB(120, 220, 140)
+							local COUNTDOWN_COLOR = neowise.theme.text_dim
 
 							cheat.title:Destroy()
-							cheat.frame.Size = UDim2.new(
-								1,
-								0,
-								0,
-								imageHeight + nameHeight + timerHeight + cardSpacing * 2 + cardPadding * 2
-							)
+							cheat.frame.Size = UDim2.new(1, 0, 0, rowHeight + 16)
 
 							cheat.card = neowise:Create("Frame", {
 								Name = "Card",
 								BackgroundColor3 = neowise.theme.button_background,
-								Size = UDim2.fromScale(1, 1),
+								Size = UDim2.new(1, 0, 0, rowHeight),
 								ZIndex = 2,
 								Parent = cheat.frame,
 							})
@@ -2405,30 +2410,74 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								Parent = cheat.card,
 							})
 
+							local cardStroke = neowise:Create("UIStroke", {
+								Name = "CardStroke",
+								Color = neowise.theme.separator,
+								Thickness = 1,
+								Transparency = 0.5,
+								Parent = cheat.card,
+							})
+
 							neowise:Create("UIPadding", {
-								PaddingLeft = UDim.new(0, cardPadding),
-								PaddingRight = UDim.new(0, cardPadding),
-								PaddingTop = UDim.new(0, cardPadding),
-								PaddingBottom = UDim.new(0, cardPadding),
+								PaddingLeft = UDim.new(0, cardPaddingX),
+								PaddingRight = UDim.new(0, cardPaddingX),
+								PaddingTop = UDim.new(0, cardPaddingY),
+								PaddingBottom = UDim.new(0, cardPaddingY),
 								Parent = cheat.card,
 							})
 
 							neowise:Create("UIListLayout", {
-								Padding = UDim.new(0, cardSpacing),
+								FillDirection = Enum.FillDirection.Vertical,
 								HorizontalAlignment = Enum.HorizontalAlignment.Center,
+								VerticalAlignment = Enum.VerticalAlignment.Center,
 								SortOrder = Enum.SortOrder.LayoutOrder,
+								Padding = UDim.new(0, thumbGap),
 								Parent = cheat.card,
+							})
+
+							local thumb = neowise:Create("Frame", {
+								Name = "Thumb",
+								BackgroundTransparency = 1,
+								ClipsDescendants = true,
+								Size = UDim2.fromOffset(thumbSize, thumbSize),
+								LayoutOrder = 1,
+								ZIndex = 2,
+								Parent = cheat.card,
+							})
+
+							neowise:Create("UICorner", {
+								CornerRadius = UDim.new(0, 8 * SCALE),
+								Parent = thumb,
 							})
 
 							cheat.image = neowise:Create("ImageLabel", {
 								Name = "Image",
+								AnchorPoint = Vector2.new(0.5, 0.5),
 								BackgroundTransparency = 1,
-								Size = UDim2.new(1, 0, 0, imageHeight),
+								Position = UDim2.fromScale(0.5, 0.5),
+								Size = UDim2.new(1, -8 * SCALE, 1, -8 * SCALE),
 								Image = data.image or neowise.icons.monsters,
 								ScaleType = Enum.ScaleType.Fit,
-								LayoutOrder = 1,
+								ZIndex = 3,
+								Parent = thumb,
+							})
+
+							local textColumn = neowise:Create("Frame", {
+								Name = "TextColumn",
+								BackgroundTransparency = 1,
+								Size = UDim2.new(1, 0, 0, nameHeight + textGap + timerHeight),
+								LayoutOrder = 2,
 								ZIndex = 2,
 								Parent = cheat.card,
+							})
+
+							neowise:Create("UIListLayout", {
+								FillDirection = Enum.FillDirection.Vertical,
+								HorizontalAlignment = Enum.HorizontalAlignment.Center,
+								VerticalAlignment = Enum.VerticalAlignment.Center,
+								SortOrder = Enum.SortOrder.LayoutOrder,
+								Padding = UDim.new(0, textGap),
+								Parent = textColumn,
 							})
 
 							cheat.nameLabel = neowise:Create("TextLabel", {
@@ -2441,30 +2490,94 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 								TextSize = 12 * SCALE,
 								TextXAlignment = Enum.TextXAlignment.Center,
 								TextTruncate = Enum.TextTruncate.AtEnd,
+								LayoutOrder = 1,
+								ZIndex = 2,
+								Parent = textColumn,
+							})
+
+							local statusRow = neowise:Create("Frame", {
+								Name = "StatusRow",
+								BackgroundTransparency = 1,
+								Size = UDim2.new(1, 0, 0, timerHeight),
 								LayoutOrder = 2,
 								ZIndex = 2,
-								Parent = cheat.card,
+								Parent = textColumn,
+							})
+
+							neowise:Create("UIListLayout", {
+								FillDirection = Enum.FillDirection.Horizontal,
+								HorizontalAlignment = Enum.HorizontalAlignment.Center,
+								VerticalAlignment = Enum.VerticalAlignment.Center,
+								Padding = UDim.new(0, 4 * SCALE),
+								SortOrder = Enum.SortOrder.LayoutOrder,
+								Parent = statusRow,
+							})
+
+							cheat.statusDot = neowise:Create("Frame", {
+								Name = "StatusDot",
+								BackgroundColor3 = neowise.theme.text_dim,
+								Size = UDim2.fromOffset(6 * SCALE, 6 * SCALE),
+								LayoutOrder = 1,
+								ZIndex = 2,
+								Parent = statusRow,
+							})
+
+							neowise:Create("UICorner", {
+								CornerRadius = UDim.new(1, 0),
+								Parent = cheat.statusDot,
 							})
 
 							cheat.timerLabel = neowise:Create("TextLabel", {
 								Name = "Timer",
+								AutomaticSize = Enum.AutomaticSize.X,
 								BackgroundTransparency = 1,
-								Size = UDim2.new(1, 0, 0, timerHeight),
+								Size = UDim2.new(0, 0, 1, 0),
 								FontFace = neowise.fonts.Inter_Medium,
 								Text = data.timer or "--:--",
 								TextColor3 = neowise.theme.text_dim,
 								TextSize = 12 * SCALE,
-								TextXAlignment = Enum.TextXAlignment.Center,
-								LayoutOrder = 3,
+								TextXAlignment = Enum.TextXAlignment.Left,
+								LayoutOrder = 2,
 								ZIndex = 2,
-								Parent = cheat.card,
+								Parent = statusRow,
 							})
 
+							local function isCountingDown(value)
+								return type(value) == "string" and value:find("^%d+:%d%d$") ~= nil
+							end
+
 							cheat.value = data.timer or "--:--"
+							cheat.statusDot.BackgroundColor3 = isCountingDown(cheat.value) and COUNTDOWN_COLOR
+								or ALIVE_COLOR
+
+							if not isMobile then
+								cheat.card.MouseEnter:Connect(function()
+									neowise.gs["TweenService"]
+										:Create(cardStroke, TweenInfo.new(0.15), { Transparency = 0 })
+										:Play()
+									neowise.gs["TweenService"]
+										:Create(cheat.card, TweenInfo.new(0.15), { BackgroundColor3 = neowise.theme.accent })
+										:Play()
+								end)
+								cheat.card.MouseLeave:Connect(function()
+									neowise.gs["TweenService"]
+										:Create(cardStroke, TweenInfo.new(0.15), { Transparency = 0.5 })
+										:Play()
+									neowise.gs["TweenService"]
+										:Create(
+											cheat.card,
+											TweenInfo.new(0.15),
+											{ BackgroundColor3 = neowise.theme.button_background }
+										)
+										:Play()
+								end)
+							end
 
 							function cheat:SetValue(value)
 								cheat.value = tostring(value)
 								cheat.timerLabel.Text = cheat.value
+								cheat.statusDot.BackgroundColor3 = isCountingDown(cheat.value) and COUNTDOWN_COLOR
+									or ALIVE_COLOR
 							end
 
 							function cheat:SetImage(assetId)
@@ -2487,11 +2600,7 @@ function neowise.new(gprojectName, gprojectVersion, scale)
 		return category
 	end
 
-	if not neowise.gs["RunService"]:IsStudio() then
-		self2.userinterface.Parent = neowise.gs["CoreGui"]
-	else
-		self2.userinterface.Parent = neowise.gs["Players"].LocalPlayer:WaitForChild("PlayerGui")
-	end
+	self2.userinterface.Parent = guiPath
 
 	self2.container.Parent = self2.userinterface
 	self2.categories.Parent = self2.container
